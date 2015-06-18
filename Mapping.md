@@ -72,3 +72,33 @@ The mapping generator will generate the following category:
 
 @end
 ```
+
+## Customisation
+Running the mapping generators for the first time will also generate a `MappingProtocol` header file, which declares a sole, optional method, `-(void)customizeMapping:(RKObjectMapping *)mapping`.
+
+If you need to customise the mapping at all (i.e. value transformers on a field), just implement that method on your model and the mapping category will automatically perform that method on the mapping, returning the modified version.
+
+**Post.h**
+```
+#import <Generated/MappingProtocol.h>
+#import "_Post.h"
+
+@interface Post : _Post <MappingProtocol>
+@end
+```
+
+**Post.m**
+```
+#import "Post.h"
+
+@implementation Post
+
+- (void)customizeMapping:(RKObjectMapping *)mapping
+{
+    RKAttributeMapping *someOtherMapping = [RKAttributeMapping attributeMappingFromKeyPath:@"aPath" toKeyPath:@"anotherPath"];
+    [mapping addPropertyMapping:someOtherMapping];
+}
+
+@end
+```
+
