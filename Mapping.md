@@ -76,7 +76,7 @@ The mapping generator will generate the following category:
 ## Customisation
 Running the mapping generators for the first time will also generate a `MappingProtocol` header file, which declares a sole, optional method, `-(void)customizeMapping:(RKObjectMapping *)mapping`.
 
-If you need to customise the mapping at all (i.e. value transformers on a field), just implement that method on your model and the mapping category will automatically perform that method on the mapping, returning the modified version.
+If you need to customise the mapping at all (i.e. value transformers on a field, extra mappings), just implement that method on your model and the mapping category will automatically perform that method on the mapping, returning the modified version.
 
 **Post.h**
 ```
@@ -101,4 +101,3 @@ If you need to customise the mapping at all (i.e. value transformers on a field)
 
 @end
 ```
-
