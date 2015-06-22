@@ -18,3 +18,17 @@ The first time that you run the validation generator, an additional class, `RKGV
 ```
 
 `- (BOOL)hasErrors`: When you call `[myModelInstance validate]`, `hasErrors` will be called on the created `RKGValidator` instance, and the expectation is that your implementation of `hasErrors` will set the `invalidKeyPaths` attribute to the array of key-paths that failed validation, the method will also return true / false depending on the presence of errors or not.
+
+```
+- (BOOL)hasErrors
+{
+    // Implement your validation here.
+     self.invalidKeyPaths = [self.validator validate];
+
+     if (self.invalidKeyPaths.count > 0) {
+         return true;
+     }
+
+    return false;
+}
+```
